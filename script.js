@@ -100,12 +100,6 @@ dialog.addEventListener('click', event => {
 });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-  }), { threshold: 0.06 });
-  document.querySelectorAll('.project-card,.about-grid,.capabilities').forEach(element => { element.classList.add('reveal-ready'); observer.observe(element); });
-}
 const visual = document.querySelector('.hero-visual');
 visual.addEventListener('pointermove', event => {
   if (reducedMotion.matches || event.pointerType !== 'mouse') return;
@@ -115,3 +109,68 @@ visual.addEventListener('pointermove', event => {
 });
 visual.addEventListener('pointerleave', () => { visual.style.setProperty('--tilt-x', '0deg'); visual.style.setProperty('--tilt-y', '0deg'); });
 document.querySelector('#year').textContent = String(new Date().getFullYear());
+
+/* Scroll-linked storytelling. Content remains visible without JavaScript. */
+const scrollRoot = document.documentElement;
+const progressBar = document.querySelector('.reading-progress > div');
+const hero = document.querySelector('.hero');
+const portrait = document.querySelector('.hero-portrait');
+const sceneLinks = [...navigation.querySelectorAll('a[href^="#"]')];
+const sceneSections = sceneLinks.map(link => ({link, section: document.querySelector(link.getAttribute('href'))})).filter(item => item.section);
+const scrollCards = cards.map(card => ({card, art:card.querySelector('.project-art')}));
+const opsArt = document.querySelector('.opspilot-art');
+const stages = [...document.querySelectorAll('.ops-diagram [data-stage]')];
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+let scheduledFrame = 0;
+function renderScroll() {
+  scheduledFrame = 0;
+  const viewport = window.innerHeight || 1;
+  const y = window.scrollY || 0;
+  const maxScroll = Math.max(1, scrollRoot.scrollHeight - viewport);
+  const headerOffset = document.querySelector('.header').offsetHeight + 26;
+  const heroRect = hero.getBoundingClientRect();
+  const heroProgress = clamp((headerOffset - heroRect.top) / Math.max(1, heroRect.height), 0, 1);
+  const sectionPositions = sceneSections.map(item => ({link:item.link, top:item.section.getBoundingClientRect().top}));
+  const artPositions = scrollCards.filter(item=>!item.card.hidden && item.art).map(item=>({art:item.art, rect:item.art.getBoundingClientRect()}));
+  const opsPosition = opsArt && !opsArt.closest('.project-card').hidden ? opsArt.getBoundingClientRect() : null;
+  progressBar.style.transform = 'scaleX(' + clamp(y/maxScroll,0,1) + ')';
+  document.querySelector('.header').classList.toggle('is-scrolled',y>16);
+  let active = null;
+  for(const item of sectionPositions) if(item.top<=headerOffset+80) active=item.link;
+  if(y>0 && y>=maxScroll-4 && sectionPositions.length) active=sectionPositions[sectionPositions.length-1].link;
+  sceneLinks.forEach(link=>{if(link===active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');});
+  const motionEnabled=!reducedMotion.matches;
+  hero.style.setProperty('--hero-scroll',motionEnabled ? String(heroProgress) : '0');
+  for(const {art,rect} of artPositions) {
+    const displacement=motionEnabled?clamp((rect.top+rect.height/2-viewport/2)*.046,-18,18):0;
+    art.style.setProperty('--art-shift',displacement.toFixed(2)+'px');
+  }
+  if(opsPosition && motionEnabled) {
+    const fraction=clamp((viewport*.92-opsPosition.top)/(viewport*.66+opsPosition.height*.32),0,.9999);
+    const step=Math.floor(fraction*stages.length);
+    stages.forEach((stage,i)=>stage.classList.toggle('stage-active',i===step));
+  } else {
+    stages.forEach(stage=>stage.classList.remove('stage-active'));
+  }
+}
+function queueScroll(){if(!scheduledFrame)scheduledFrame=requestAnimationFrame(renderScroll);}
+window.addEventListener('scroll',queueScroll,{passive:true});
+window.addEventListener('resize',queueScroll,{passive:true});
+window.addEventListener('pageshow',queueScroll);
+if(typeof reducedMotion.addEventListener==='function')reducedMotion.addEventListener('change',queueScroll);
+else if(typeof reducedMotion.addListener==='function')reducedMotion.addListener(queueScroll);
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',queueScroll));
+if('IntersectionObserver' in window && !reducedMotion.matches) {
+  const entranceObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      if(!reducedMotion.matches)entry.target.classList.add('motion-enter');
+      entranceObserver.unobserve(entry.target);
+    });
+  },{threshold:.08});
+  document.querySelectorAll('.section-heading,.project-card,.about-grid,.capabilities,.contact-section > h2,.contact-section > p').forEach((element,i)=>{
+    element.style.setProperty('--entry-delay',String((i%2)*80)+'ms');
+    entranceObserver.observe(element);
+  });
+}
+queueScroll();

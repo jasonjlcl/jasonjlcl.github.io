@@ -18,6 +18,31 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Validate portfolio assets and JavaScript
+        run: |
+          node --check script.js
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.sources=[]; self.ids=[]
+              def handle_starttag(self, tag, attrs):
+                  attrs=dict(attrs)
+                  if attrs.get('id'): self.ids.append(attrs['id'])
+                  if tag in ('img','script') and attrs.get('src'): self.sources.append(attrs['src'])
+                  if tag=='link' and attrs.get('href'): self.sources.append(attrs['href'])
+          page=Page(); page.feed(Path('index.html').read_text())
+          assert len(page.ids)==len(set(page.ids)), 'Duplicate HTML IDs'
+          for source in page.sources:
+              if '://' not in source and not source.startswith('//'):
+                  assert Path(source.split('?')[0]).is_file(), source
+          assert 'assets/profile.webp' in page.sources
+          photo=Path('assets/profile.webp').read_bytes()
+          assert photo[:4]==b'RIFF' and photo[8:12]==b'WEBP', 'Invalid image format'
+          assert int.from_bytes(photo[4:8],'little')+8==len(photo), 'Truncated image'
+          assert Path('resume.html').is_file()
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
