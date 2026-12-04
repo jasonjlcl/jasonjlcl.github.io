@@ -46,6 +46,10 @@ jobs:
           assert 'experience' in page.ids
           assert 'demo-title' in page.ids
           assert 'demo-replay' in page.ids
+          assert {'demo-benefit','demo-source','demo-bar-value-a','demo-bar-value-b'}.issubset(page.ids)
+          demo = Path('experience.js').read_text(encoding='utf-8')
+          assert 'section 4' in demo and '§4' not in demo
+          assert '20% over normal capacity' in demo
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

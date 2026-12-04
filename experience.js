@@ -73,14 +73,38 @@
     const r=card.getBoundingClientRect();card.style.setProperty('--glow-x',(event.clientX-r.left)+'px');card.style.setProperty('--glow-y',(event.clientY-r.top)+'px');
   },{passive:true}));
   const scenarios={
-    delivery:{title:'Why did deliveries decline in December?',steps:['Validate scope','Run SQL','Verify facts'],label:'DELIVERY PERFORMANCE',value:'−7.0 pp',detail:'93% in November → 86% in December. East accounts for 60 of the 70 additional late deliveries.',bars:[['NOV',93],['DEC',86]]},
-    policy:{title:'Does East Hub exceed the sort capacity guideline?',steps:['Filter policy versions','Retrieve evidence','Cite exact clause'],label:'CAPACITY POLICY CHECK',value:'120%',detail:'120 measured against 100 available on 15 December. The synthetic WH-003 v1 §4 escalation threshold is 110%.',bars:null},
-    purchase:{title:'Prepare a simulated SGD 2,500 purchase.',steps:['Check quote requirement','Pause for manager','Record approved receipt'],label:'SIMULATED APPROVAL',value:'Human review',detail:'The proposal pauses for an eligible manager. The MCP tool rechecks scope, expiry and the saved approval before recording a simulated receipt.',bars:null}
+    delivery:{
+      title:'Why were more deliveries late in December?',
+      steps:['Check which records it can access','Compare delivery records','Find where delays increased'],
+      label:'What the AI found',value:'7 percentage points lower',
+      detail:'On-time deliveries fell from 93% in November to 86% in December. East Hub accounted for 60 of the 70 additional late deliveries.',
+      benefit:'Managers know which delivery hub to investigate first instead of manually checking every location.',
+      source:'November: 930 of 1,000 deliveries on time. December: 860 of 1,000. Source: fictional shipment records in the OpsPilot case study.',
+      chartLabel:'On-time delivery rates',bars:[['November',93,'93%'],['December',86,'86%']]
+    },
+    policy:{
+      title:'Is East Hub handling more work than it should?',
+      steps:['Check the recorded workload','Find the relevant company rule','Compare workload with the warning limit'],
+      label:'What the AI found',value:'20% over normal capacity',
+      detail:'On 15 December, East Hub had a workload of 120 against a normal capacity of 100. Company rules require the issue to be raised with management when workload exceeds 110% of normal capacity. At 120%, the warning limit has been exceeded.',
+      benefit:'Managers can spot overloaded facilities and take action while checking the actual company rule, rather than guessing.',
+      source:'Warehouse capacity policy WH-003, version 1, section 4. Normal capacity: 100; recorded workload: 120; warning limit: 110% of normal capacity. This is a fictional policy and a single dated observation.',
+      chartLabel:'Workload versus policy warning limit (scale to 150%)',bars:[['Warning limit',110/150*100,'110%'],['Actual workload',120/150*100,'120%']]
+    },
+    purchase:{
+      title:'Can we purchase SGD 2,500 worth of cartons?',
+      steps:['Check the purchase and quotation rules','Ask an authorized manager to approve','Record the outcome after approval'],
+      label:'What the AI found',value:'Approval required',
+      detail:'The AI checks whether the purchase meets company rules, including the quotation requirement. It then prepares the request and waits for an authorized manager. A simulated purchase receipt is recorded only after the approval is verified.',
+      benefit:'Staff save time preparing requests, while managers retain control over spending. The decision is recorded for accountability.',
+      source:'Fictional East Hub purchase of SGD 2,500 from Anchor Cartons. The documented example supplies quotation Q-DEMO-001 and uses an eligible manager to approve before recording one simulated receipt.',
+      chartLabel:'',bars:null
+    }
   };
   const buttons=[...document.querySelectorAll('.experience-choice')],flow=[...document.querySelectorAll('.demo-flow span')];
   const replay=document.querySelector('#demo-replay'),win=document.querySelector('.demo-window'),bars=document.querySelector('.demo-bars');
   let selected='delivery',timers=[];
-  function stop(){timers.forEach(clearTimeout);timers=[];flow.forEach(node=>node.classList.remove('is-running'));}
+  function stop(){timers.forEach(clearTimeout);timers=[];flow.forEach(node=>node.closest('li').classList.remove('is-running'));}
   function show(key,animate){
     const data=scenarios[key];if(!data)return;stop();selected=key;
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demo===key)));
@@ -88,14 +112,17 @@
     document.querySelector('#demo-result-label').textContent=data.label;
     document.querySelector('#demo-value').textContent=data.value;
     document.querySelector('#demo-detail').textContent=data.detail;
+    document.querySelector('#demo-benefit').textContent=data.benefit;
+    document.querySelector('#demo-source').textContent=data.source;
     bars.hidden=!data.bars;
-    if(data.bars){['a','b'].forEach((id,i)=>{document.querySelector('#demo-bar-label-'+id).textContent=data.bars[i][0];document.querySelector('#demo-bar-'+id).style.setProperty('--bar',data.bars[i][1]+'%');});}
-    flow.forEach((node,i)=>{node.textContent='0'+(i+1)+' · '+data.steps[i]});
+    bars.setAttribute('aria-label',data.chartLabel||'Comparison');
+    if(data.bars){['a','b'].forEach((id,i)=>{document.querySelector('#demo-bar-label-'+id).textContent=data.bars[i][0];document.querySelector('#demo-bar-'+id).style.setProperty('--bar',data.bars[i][1]+'%');document.querySelector('#demo-bar-value-'+id).textContent=data.bars[i][2];});}
+    flow.forEach((node,i)=>{node.textContent=data.steps[i]});
     win.classList.remove('demo-updated');
     if(animate&&!disabled()){
       void win.offsetWidth;win.classList.add('demo-updated');
-      flow.forEach((node,i)=>timers.push(setTimeout(()=>{if(disabled())return;flow.forEach(n=>n.classList.remove('is-running'));node.classList.add('is-running');},i*360)));
-      timers.push(setTimeout(()=>flow.forEach(n=>n.classList.remove('is-running')),1200));
+      flow.forEach((node,i)=>timers.push(setTimeout(()=>{if(disabled())return;flow.forEach(n=>n.closest('li').classList.remove('is-running'));node.closest('li').classList.add('is-running');},i*650)));
+      timers.push(setTimeout(()=>flow.forEach(n=>n.closest('li').classList.remove('is-running')),2100));
     }
   }
   buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.demo,true)));

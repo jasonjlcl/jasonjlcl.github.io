@@ -14,10 +14,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Jason Lim — Software, Data & AI</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=motion3">
+  <link rel="stylesheet" href="styles.css?v=demo4">
   <style>.hero-actions{flex-wrap:wrap;gap:18px 24px}</style>
-  <script src="script.js?v=motion3" defer></script>
-  <script src="experience.js?v=motion3" defer></script>
+  <script src="script.js?v=demo4" defer></script>
+  <script src="experience.js?v=demo4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -123,21 +123,32 @@
 
     <section class="experience-section section wrap" id="experience" aria-labelledby="experience-title">
       <div class="section-meta"><span>INTERACTIVE / SYSTEM IN MOTION</span><span>OPSPILOT AI</span></div>
-      <div class="experience-intro"><p class="eyebrow"><span class="signal-dot"></span> A CLOSER LOOK</p><h2 id="experience-title">From a question<br>to <span class="accent">a verified result.</span></h2><p>Explore the three capabilities of OpsPilot AI through an interactive, illustrative walkthrough of its documented synthetic-data workflows.</p></div>
+      <div class="experience-intro"><p class="eyebrow"><span class="signal-dot"></span> A CLOSER LOOK</p><h2 id="experience-title">From a question<br>to <span class="accent">a verified result.</span></h2><p>Imagine you manage a delivery company. OpsPilot AI helps you understand what is going wrong, check company rules and prepare decisions for approval. Choose an example below to see how it works.</p></div>
       <div class="experience-layout">
-        <div class="experience-choices" role="group" aria-label="Choose an OpsPilot workflow">
-          <button class="experience-choice" type="button" data-demo="delivery" aria-pressed="true"><span class="choice-index">01</span><span><strong>Investigate operations</strong><small>SQL-backed delivery analysis</small></span><span aria-hidden="true">↗</span></button>
-          <button class="experience-choice" type="button" data-demo="policy" aria-pressed="false"><span class="choice-index">02</span><span><strong>Find the right policy</strong><small>Semantic retrieval with citations</small></span><span aria-hidden="true">↗</span></button>
-          <button class="experience-choice" type="button" data-demo="purchase" aria-pressed="false"><span class="choice-index">03</span><span><strong>Control business actions</strong><small>Simulated purchases and approval</small></span><span aria-hidden="true">↗</span></button>
-          <p class="experience-footnote">Illustration of documented local test fixtures. No live AI or external business actions are performed on this site.</p>
+        <div class="experience-choices" role="group" aria-label="Choose an OpsPilot example">
+          <p class="demo-instruction">Choose a business problem</p>
+          <button class="experience-choice" type="button" data-demo="delivery" aria-pressed="true"><span class="choice-index">01</span><span><strong>Why are deliveries late?</strong><small>Find where performance got worse.</small></span><span aria-hidden="true">↗</span></button>
+          <button class="experience-choice" type="button" data-demo="policy" aria-pressed="false"><span class="choice-index">02</span><span><strong>Is the warehouse overloaded?</strong><small>Check the numbers against company rules.</small></span><span aria-hidden="true">↗</span></button>
+          <button class="experience-choice" type="button" data-demo="purchase" aria-pressed="false"><span class="choice-index">03</span><span><strong>Can we approve a purchase?</strong><small>See how a manager stays in control.</small></span><span aria-hidden="true">↗</span></button>
+          <p class="experience-footnote">These examples use fictional company data and documented test results. This is an interactive preview, not a live AI service. No real purchases are made.</p>
         </div>
         <div class="demo-window" aria-labelledby="demo-title">
-          <div class="demo-chrome"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>OPSPILOT / WORKSPACE</span><span class="demo-local">LOCAL DEMO</span></div>
+          <div class="demo-chrome"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>OPSPILOT / WORKSPACE</span><span class="demo-local">EXAMPLE</span></div>
           <div class="demo-inner">
-            <div class="demo-kicker">USER REQUEST</div><h3 id="demo-title">Why did deliveries decline in December?</h3>
-            <div class="demo-flow" aria-label="Illustrative workflow"><span data-flow="0">01 · Validate scope</span><span data-flow="1">02 · Run SQL</span><span data-flow="2">03 · Verify facts</span></div>
-            <div class="demo-result" aria-live="polite"><div class="demo-kicker" id="demo-result-label">DELIVERY PERFORMANCE</div><div id="demo-value" class="demo-value">−7.0 pp</div><p id="demo-detail">93% in November → 86% in December. East accounts for 60 of the 70 additional late deliveries.</p><div class="demo-bars" aria-hidden="true"><div><span id="demo-bar-label-a">NOV</span><i id="demo-bar-a" style="--bar:93%"></i></div><div><span id="demo-bar-label-b">DEC</span><i id="demo-bar-b" style="--bar:86%"></i></div></div></div>
-            <div class="demo-actions"><button type="button" id="demo-replay" hidden>Replay workflow <span aria-hidden="true">↻</span></button><a href="https://github.com/jasonjlcl/opspilot-ai/blob/main/docs/PORTFOLIO_CASE_STUDY.md" target="_blank" rel="noopener noreferrer">Read case study ↗</a></div>
+            <div class="demo-kicker">You ask OpsPilot</div><h3 id="demo-title">Why were more deliveries late in December?</h3>
+            <p class="demo-step-heading">How the AI helps</p><ol class="demo-flow" aria-label="Three steps in this example"><li><b aria-hidden="true">1</b><span data-flow="0">Check which records it can access</span></li><li><b aria-hidden="true">2</b><span data-flow="1">Compare delivery records</span></li><li><b aria-hidden="true">3</b><span data-flow="2">Find where delays increased</span></li></ol>
+            <div class="demo-result" aria-live="polite" aria-atomic="true">
+              <div class="demo-kicker" id="demo-result-label">What the AI found</div>
+              <div id="demo-value" class="demo-value">7 percentage points lower</div>
+              <p id="demo-detail">On-time deliveries fell from 93% in November to 86% in December. East Hub accounted for 60 of the 70 additional late deliveries.</p>
+              <div class="demo-bars" aria-label="Delivery comparison">
+                <div><span id="demo-bar-label-a">November</span><span class="demo-bar-track"><i id="demo-bar-a" style="--bar:93%"></i></span><strong id="demo-bar-value-a">93%</strong></div>
+                <div><span id="demo-bar-label-b">December</span><span class="demo-bar-track"><i id="demo-bar-b" style="--bar:86%"></i></span><strong id="demo-bar-value-b">86%</strong></div>
+              </div>
+              <div class="demo-takeaway"><strong>Why it matters</strong><p id="demo-benefit">Managers know which delivery hub to investigate first instead of manually checking every location.</p></div>
+              <details class="demo-evidence"><summary>See the supporting evidence</summary><p id="demo-source">November: 930 of 1,000 deliveries on time. December: 860 of 1,000. Source: fictional shipment records in the OpsPilot case study.</p></details>
+            </div>
+            <div class="demo-actions"><button type="button" id="demo-replay" hidden>Replay the steps <span aria-hidden="true">↻</span></button><a href="https://github.com/jasonjlcl/opspilot-ai/blob/main/docs/PORTFOLIO_CASE_STUDY.md" target="_blank" rel="noopener noreferrer">Technical case study ↗</a></div>
           </div>
         </div>
       </div>

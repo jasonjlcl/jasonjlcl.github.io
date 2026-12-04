@@ -103,3 +103,37 @@ nav a[aria-current="location"]{color:var(--accent)}
 .motion-paused .hero-copy,.motion-paused .hero-visual,.motion-paused .system-orbit,.motion-paused .orbit-lines,.motion-paused .project-art img,.motion-paused .featured-project .ops-diagram{transform:none!important}
 .motion-paused *,.motion-paused *:before,.motion-paused *:after{animation:none!important;transition:none!important}.motion-paused{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){.float-label,.demo-window.demo-updated .demo-result{animation:none!important}.hero-visual .orbit-lines{transform:none}.particle-field{opacity:.4}}
+
+/* Plain-language interactive demo: readable typography, explicit comparisons and optional technical evidence. */
+.experience-section{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.experience-intro>p:last-child{font-size:16px;max-width:650px;line-height:1.75;color:#c2d0d4}
+.demo-instruction{font-size:14px;font-weight:650;color:#c8d8d6;margin:0 0 2px}
+.experience-choice strong{font-size:16px;line-height:1.45}
+.experience-choice small{font-size:14px;line-height:1.5;color:#b7c6cc}
+.experience-footnote{font-size:13px;color:#b7c6cc}
+.demo-chrome{font:600 11px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.04em}
+.demo-inner h3{font-size:clamp(22px,2.8vw,32px);line-height:1.28;letter-spacing:-.035em;overflow-wrap:anywhere}
+.demo-kicker,.demo-step-heading{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0;color:#adcfbf;margin:0 0 9px}
+.demo-flow{list-style:none;padding:0;display:grid;gap:8px;margin-bottom:22px}
+.demo-flow li{display:flex;align-items:center;gap:11px;border:1px solid #304549;background:#17272d;border-radius:9px;padding:10px 12px;transition:background .25s,border-color .25s}
+.demo-flow li b{display:grid;place-items:center;border:1px solid #567269;border-radius:50%;width:24px;height:24px;flex:0 0 24px;font-size:12px;color:#b5ffcf}
+.demo-flow li span,.demo-flow li span.is-running{font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:0;border:0;background:none;color:#d3e2df}
+.demo-flow li.is-running{background:#224f3f;border-color:#a8efc4}
+.demo-flow li.is-running b{background:#b5ffcf;color:#0c2117}
+.demo-value{font:650 clamp(26px,3.2vw,44px)/1.16 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+.demo-result p{font-size:15px;line-height:1.7;color:#d0dce1;margin:12px 0;overflow-wrap:anywhere}
+.demo-bars{gap:12px;margin-block:20px}
+.demo-bars>div{grid-template-columns:minmax(85px,112px) minmax(0,1fr) 43px;gap:10px;font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#c9d7db}
+.demo-bars strong{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.demo-bar-track{display:block;background:#263b42;border-radius:99px;height:10px;overflow:hidden}
+.demo-bars i{height:10px;max-width:100%}
+.demo-takeaway{border-top:1px solid #354c4e;margin-top:18px;padding-top:17px}
+.demo-takeaway>strong{font-size:14px;color:#b5ffcf}
+.demo-takeaway p{margin:6px 0 0}
+.demo-evidence{border-top:1px solid #354c4e;margin-top:16px;padding-top:14px}
+.demo-evidence summary{font:600 13px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#bcd9d1;cursor:pointer}
+.demo-evidence summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.demo-evidence p{font-size:13px;color:#b7c6cc}
+.demo-actions{font-size:13px}.demo-actions button{font-size:13px;min-height:44px}
+@media(max-width:760px){.experience-choice small{font-size:13px}.demo-inner h3{font-size:23px}.demo-result p{font-size:14px}.demo-bars>div{grid-template-columns:minmax(74px,96px) minmax(0,1fr) 40px;gap:7px}.demo-bars strong{font-size:12px}}
+@media(max-width:370px){.demo-chrome{letter-spacing:0;font-size:9px}.demo-bars>div{grid-template-columns:77px minmax(0,1fr) 35px;gap:5px}.demo-bars>div>span:first-child{font-size:11px}}
