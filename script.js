@@ -1,5 +1,16 @@
 'use strict';
 const projectDetails = {
+  opspilot: {
+    title: 'OpsPilot AI — Agentic Business Operations Platform', category: 'FEATURED / AGENTIC AI',
+    intro: 'A local-first operations analysis workspace for a fictional logistics company. Investigate deliveries, retrieve dated policy evidence and submit simulated purchase proposals for review.',
+    sections: [
+      ['THE CHALLENGE', 'Bring analytical investigations, policy retrieval and controlled business workflows into one reproducible local application, without requiring external model APIs for the default demo.'],
+      ['THE BUILD', 'React and FastAPI connect to a LangGraph worker with saved execution state, scope validation, parameterized SQL and evidence-backed charts and reports. Optional on-device Qwen3 4B inference via Ollama supports intent classification with deterministic fallback.'],
+      ['KNOWLEDGE & APPROVALS', 'BGE-small semantic retrieval and optional PostgreSQL/pgvector enforce document scope and effective dates. A simulated purchase pauses for an eligible manager; an MCP stdio tool rechecks approval before saving a receipt and audit record.'],
+      ['EVALUATION', 'The documented local evaluation passed 8/8 delivery fixtures and 11/11 policy and purchase workflows. Fresh holdout retrieval returned 9/10 expected citations and abstained correctly on 6/6 unsupported questions. Seven live pgvector tests passed. These are small synthetic benchmarks, not production metrics.'],
+      ['TECHNOLOGIES', 'Python · LangGraph · FastAPI · React · TypeScript · SQLite · PostgreSQL · pgvector · BGE-small · Ollama · Qwen3 · MCP · Pytest · Playwright']
+    ], url: 'https://github.com/jasonjlcl/opspilot-ai'
+  },
   routes: {
     title: 'SG Route Optimization', category: 'FULL-STACK / OPTIMIZATION',
     intro: 'A local full-stack logistics planning system for turning delivery requirements into workable routes.',
