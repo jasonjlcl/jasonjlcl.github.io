@@ -100,9 +100,10 @@ dialog.addEventListener('click', event => {
 });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionDisabled = () => reducedMotion.matches || document.documentElement.classList.contains('motion-paused');
 const visual = document.querySelector('.hero-visual');
 visual.addEventListener('pointermove', event => {
-  if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+  if (motionDisabled() || event.pointerType !== 'mouse') return;
   const bounds = visual.getBoundingClientRect();
   visual.style.setProperty('--tilt-x', `${((event.clientX - bounds.left) / bounds.width - .5) * 8}deg`);
   visual.style.setProperty('--tilt-y', `${-((event.clientY - bounds.top) / bounds.height - .5) * 8}deg`);
@@ -139,7 +140,7 @@ function renderScroll() {
   for(const item of sectionPositions) if(item.top<=headerOffset+80) active=item.link;
   if(y>0 && y>=maxScroll-4 && sectionPositions.length) active=sectionPositions[sectionPositions.length-1].link;
   sceneLinks.forEach(link=>{if(link===active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');});
-  const motionEnabled=!reducedMotion.matches;
+  const motionEnabled=!motionDisabled();
   hero.style.setProperty('--hero-scroll',motionEnabled ? String(heroProgress) : '0');
   for(const {art,rect} of artPositions) {
     const displacement=motionEnabled?clamp((rect.top+rect.height/2-viewport/2)*.046,-18,18):0;
@@ -164,7 +165,7 @@ if('IntersectionObserver' in window && !reducedMotion.matches) {
   const entranceObserver=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(!entry.isIntersecting)return;
-      if(!reducedMotion.matches)entry.target.classList.add('motion-enter');
+      if(!motionDisabled())entry.target.classList.add('motion-enter');
       entranceObserver.unobserve(entry.target);
     });
   },{threshold:.08});

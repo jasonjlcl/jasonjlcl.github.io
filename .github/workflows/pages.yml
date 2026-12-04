@@ -21,6 +21,7 @@ jobs:
       - name: Validate portfolio assets and JavaScript
         run: |
           node --check script.js
+          node --check experience.js
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
@@ -42,6 +43,9 @@ jobs:
           assert photo[:4]==b'RIFF' and photo[8:12]==b'WEBP', 'Invalid image format'
           assert int.from_bytes(photo[4:8],'little')+8==len(photo), 'Truncated image'
           assert Path('resume.html').is_file()
+          assert 'experience' in page.ids
+          assert 'demo-title' in page.ids
+          assert 'demo-replay' in page.ids
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
