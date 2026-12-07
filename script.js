@@ -1,14 +1,16 @@
 'use strict';
 const projectDetails = {
   opspilot: {
-    title: 'OpsPilot AI — Agentic Business Operations Platform', category: 'FEATURED / AGENTIC AI',
-    intro: 'A local-first operations analysis workspace for a fictional logistics company. Investigate deliveries, retrieve dated policy evidence and submit simulated purchase proposals for review.',
+    title: 'OpsPilot AI — Business workflows on Linux', category: 'FEATURED / APPLIED AI & LINUX',
+    intro: 'A local-first workspace for a fictional logistics company. I also deployed it on a private Ubuntu VM to practise monitoring, incident investigation, and recovery.',
     sections: [
       ['THE CHALLENGE', 'Bring analytical investigations, policy retrieval and controlled business workflows into one reproducible local application, without requiring external model APIs for the default demo.'],
       ['THE BUILD', 'React and FastAPI connect to a LangGraph worker with saved execution state, scope validation, parameterized SQL and evidence-backed charts and reports. Optional on-device Qwen3 4B inference via Ollama supports intent classification with deterministic fallback.'],
       ['KNOWLEDGE & APPROVALS', 'BGE-small semantic retrieval and optional PostgreSQL/pgvector enforce document scope and effective dates. A simulated purchase pauses for an eligible manager; an MCP stdio tool rechecks approval before saving a receipt and audit record.'],
+      ['LINUX DEPLOYMENT', 'The private Ubuntu lab runs the application with systemd, an NGINX reverse proxy, and PostgreSQL with pgvector. Prometheus collects application and host metrics, and Grafana displays them. I tested backup, restore, and release rollback.'],
+      ['RECOVERY & DIAGNOSTICS', 'In one isolated crash drill, the API responded again after about 3.5 seconds and the interrupted investigation finished after about 30 seconds. Retrying kept a single simulated purchase receipt. An opt-in, read-only administrator API was tested separately against lab metrics and saves evidence for its findings.'],
       ['EVALUATION', 'The documented local evaluation passed 8/8 delivery fixtures and 11/11 policy and purchase workflows. Fresh holdout retrieval returned 9/10 expected citations and abstained correctly on 6/6 unsupported questions. Seven live pgvector tests passed. These are small synthetic benchmarks, not production metrics.'],
-      ['TECHNOLOGIES', 'Python · LangGraph · FastAPI · React · TypeScript · SQLite · PostgreSQL · pgvector · BGE-small · Ollama · Qwen3 · MCP · Pytest · Playwright']
+      ['TECHNOLOGIES', 'Python · LangGraph · FastAPI · React · TypeScript · SQLite · PostgreSQL · pgvector · BGE-small · Ollama · MCP · Ubuntu · systemd · NGINX · Prometheus · Grafana']
     ], url: 'https://github.com/jasonjlcl/opspilot-ai'
   },
   routes: {
